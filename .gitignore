@@ -1,0 +1,13 @@
+/vendor/
+/generated/
+/var/
+/pub/static/
+/pub/media/
+/node_modules/
+
+*.log
+*.cache
+*.sql
+.env
+
+auth.json

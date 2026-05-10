@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+
+    <menu>
+
+        <!-- MAIN MENU -->
+        <add id="Vendor_BusinessType::business_type"
+             title="Business Type"
+             module="Vendor_BusinessType"
+             sortOrder="100"
+             resource="Magento_Backend::admin"/>
+
+        <!-- SUB ITEM 1 -->
+        <add id="Vendor_BusinessType::all"
+             title="All Business Types"
+             module="Vendor_BusinessType"
+             sortOrder="10"
+             parent="Vendor_BusinessType::business_type"
+             action="businesstype/index/index"
+             resource="Magento_Backend::admin"/>
+
+        <!-- SUB ITEM 2 -->
+        <add id="Vendor_BusinessType::add"
+             title="Add Business Type"
+             module="Vendor_BusinessType"
+             sortOrder="20"
+             parent="Vendor_BusinessType::business_type"
+             action="businesstype/add/index"
+             resource="Magento_Backend::admin"/>
+          
+          <add id="Vendor_BusinessType::link_customer"
+               title="Link Customer to Business Type"
+               module="Vendor_BusinessType"
+               sortOrder="30"
+               parent="Vendor_BusinessType::business_type"
+               action="businesstype/link/index"
+               resource="Magento_Backend::admin"/>
+
+    </menu>
+
+</config>
