@@ -5,7 +5,12 @@
 
     <h2 class="mb-4 text-center">Link Customer to Business Type</h2>
 
-    <form method="post" action="<?= $block->getUrl('businesstype/link/save'); ?>">
+    <form method="post"
+      action="<?php echo $block->getUrl('businesstype/link/save'); ?>">
+
+      <?php echo $block->getUrl('businesstype/link/save'); ?>
+
+      <?php echo $block->getBlockHtml('formkey'); ?>
 
         <table class="table table-bordered table-hover text-center">
 
@@ -34,10 +39,26 @@
 
                     <!-- Email input -->
                     <td>
-                        <input type="email"
-                               name="customer_email[]"
-                               class="form-control"
-                               placeholder="customer@email.com">
+
+                        <select name="customer_id[]" class="form-select">
+
+                            <option value="">
+                                -- Select Customer --
+                            </option>
+
+                            <?php foreach ($block->getCustomers() as $customer): ?>
+
+                                <option value="<?= $customer['entity_id']; ?>"
+                                    <?= ($bt['customer_id'] == $customer['entity_id']) ? 'selected' : '' ?>>
+
+                                    <?= $customer['email']; ?>
+
+                                </option>
+
+                            <?php endforeach; ?>
+
+                        </select>
+
                     </td>
 
                     <!-- Sales input -->
@@ -45,6 +66,7 @@
                         <input type="number"
                                name="sales[]"
                                class="form-control"
+                               value="<?= $bt['sales'] ?? '' ?>"
                                placeholder="0">
                     </td>
 

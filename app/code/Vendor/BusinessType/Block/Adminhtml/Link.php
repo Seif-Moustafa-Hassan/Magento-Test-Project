@@ -34,4 +34,14 @@ class Link extends Template
         $this->session->unsLinkResults();
         return $results ?? [];
     }
+
+    public function getCustomers()
+    {
+        return $this->resource->getConnection()
+        ->fetchAll("
+            SELECT entity_id, email
+            FROM customer_entity
+            ORDER BY email ASC
+        ");
+    }
 }
